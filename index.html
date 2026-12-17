@@ -1,110 +1,145 @@
 <!doctype html>
 <html lang="sl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172554">
-  <meta name="description" content="Demonstracijski prototip evidence odpadkov">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>Evidenca odpadkov</title>
-  <style>
-    :root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f4f6fa}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh}
-    header{background:#172554;color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
-    .top{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
-    h1{font-size:25px;margin:0 0 5px;letter-spacing:.3px}
-    .sub{font-size:13px;color:#dbeafe}
-    .user{border:1px solid #64748b;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:21px}
-    main{max-width:760px;margin:22px auto;padding:0 16px 30px}
-    .intro{font-size:14px;color:#64748b;margin:0 0 16px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-    .tile{background:white;border:1px solid #e3e8f0;border-radius:19px;padding:19px 13px 17px;min-height:158px;text-align:left;box-shadow:0 3px 12px #1725540a;cursor:pointer;color:inherit}
-    .tile:active{transform:scale(.985)}
-    .symbol{width:53px;height:53px;border-radius:16px;display:grid;place-items:center;margin-bottom:13px}
-    .symbol svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-    .tile strong{display:block;font-size:16px;margin-bottom:5px}
-    .tile small{font-size:12px;line-height:1.35;color:#64748b}
-    .amber{background:#fff4d8;color:#a16207}.green{background:#dcfce7;color:#15803d}
-    .blue{background:#dbeafe;color:#1d4ed8}.purple{background:#f3e8ff;color:#7e22ce}
-    .settings{margin-top:14px;background:white;border:1px solid #e3e8f0;border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
-    .settings .gear{font-size:23px}
-    .foot{text-align:center;color:#94a3b8;font-size:11px;margin:22px 0 0}
-    .view{display:none;background:white;border:1px solid #e3e8f0;border-radius:18px;padding:20px}
-    .view h2{margin:0 0 8px;font-size:21px}
-    .view p{color:#64748b;font-size:14px;line-height:1.5}
-    .back{border:0;background:#e8eef8;color:#172554;border-radius:10px;padding:11px 15px;font-weight:600;cursor:pointer;margin-bottom:16px}
-    .tag{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:700}
-    @media(min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:175px;padding:22px}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b4d"><meta name="description" content="Demo aplikacija za evidenco odpadkov">
+<link rel="manifest" href="manifest.webmanifest">
+<title>DEMO – Evidenca</title>
+<style>
+:root{--navy:#172b4d;--blue:#2457a6;--bg:#f3f5f8;--card:#fff;--text:#172033;--muted:#667085;--line:#e4e8ef;--green:#16845b;--red:#c43d4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 18px 22px;position:sticky;top:0;z-index:5}
+header .top{display:flex;justify-content:space-between;align-items:center}header h1{font-size:23px;margin:0;font-weight:800;letter-spacing:.4px}header small{opacity:.8}
+main{max-width:680px;margin:auto;padding:16px 14px 90px}.notice{background:#fff4d6;border:1px solid #f1d58a;color:#684c0b;padding:11px 13px;border-radius:13px;font-size:13px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 14px;min-height:130px;text-align:left;box-shadow:0 2px 8px #172b4d0b;cursor:pointer;color:var(--text)}.tile .ico{font-size:30px;display:block;margin-bottom:12px}.tile b{font-size:16px;display:block}.tile span:last-child{font-size:12px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #172b4d08}
+h2{font-size:21px;margin:4px 0 12px}h3{font-size:16px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+button,.btn{border:0;border-radius:12px;background:var(--blue);color:white;padding:13px 15px;font-size:15px;font-weight:650;cursor:pointer;min-height:46px}
+button.secondary{background:#e9eef7;color:var(--navy)}button.danger{background:#fff0f0;color:#a62e39}button.good{background:#e6f5ee;color:#126a49}
+button:disabled{opacity:.45}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #ccd4df;border-radius:11px;padding:13px;font:inherit;background:#fff;color:var(--text)}textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;background:#fff}.itemhead{display:flex;justify-content:space-between;gap:10px}.pill{font-size:11px;padding:4px 8px;border-radius:30px;background:#edf2fa;color:#345}.pill.red{background:#fff0f0;color:#a62e39}.pill.green{background:#e6f5ee;color:#126a49}
+.hidden{display:none!important}.back{background:transparent;color:#fff;padding:6px 0;min-height:30px;font-size:14px}.bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}.bar h2{margin:0;flex:1}.empty{text-align:center;padding:30px 12px;color:var(--muted)}.checkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.checkrow strong{display:block}.checkrow small{color:var(--muted)}.checkrow button{min-width:105px}.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat>div{background:#f5f7fb;padding:13px;border-radius:12px}.stat strong{font-size:25px;display:block}.footer{font-size:11px;color:var(--muted);text-align:center;margin:24px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:8}nav button{background:transparent;color:#536078;padding:8px 6px;min-height:45px;font-size:11px;flex:1}nav button span{display:block;font-size:20px;margin-bottom:2px}
+.qrbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.qr{width:116px;height:116px;border:1px dashed #ccd4df;border-radius:10px;display:grid;place-items:center;background:#fafafa;font-size:12px;text-align:center;padding:8px}
+@media(min-width:600px){main{padding-top:22px}.tile{min-height:145px}}
+</style></head>
 <body>
-<header>
-  <div class="top">
-    <div><h1>EVIDENCA ODPADKOV</h1><div class="sub">VLEK · Demonstracijska različica</div></div>
-    <div class="user" aria-label="Uporabnik">👤</div>
-  </div>
-</header>
+<header><div class="top"><div><h1>DEMO</h1><small>Evidenca in pregledi</small></div><div style="font-size:28px">♻️</div></div></header>
 <main>
-  <section id="home">
-    <p class="intro">Izberi opravilo. Prototip uporablja samo izmišljene demonstracijske podatke.</p>
-    <div class="grid">
-      <button class="tile" data-view="storage">
-        <span class="symbol amber"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M3 8h18M8 21v-7h8v7M7 11h.01M12 11h.01M17 11h.01"/></svg></span>
-        <strong>Začasno skladiščenje</strong><small>QR-kode, mesečni pregledi in odvozi</small>
-      </button>
-      <button class="tile" data-view="eco">
-        <span class="symbol green"><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-7 6-7 11a7 7 0 0 0 14 0c0-2-1-4-3-6"/><path d="M8 15c2 0 4 1 4 4M12 13c0-3 2-5 5-6"/></svg></span>
-        <strong>EKO CONA</strong><small>Tedenski pregled pravilnega sortiranja</small>
-      </button>
-      <button class="tile" data-view="history">
-        <span class="symbol blue"><svg viewBox="0 0 24 24"><path d="M8 4h12v17H4V4h4Z"/><path d="M8 2h8v4H8zM8 11h8M8 15h8M8 19h5"/></svg></span>
-        <strong>Zgodovina</strong><small>Opravljeni pregledi in evidentirani odvozi</small>
-      </button>
-      <button class="tile" data-view="stats">
-        <span class="symbol purple"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-        <strong>Statistika</strong><small>Pregled rezultatov in trendov</small>
-      </button>
-    </div>
-    <button class="settings" data-view="settings"><span class="gear">⚙️</span><span>Nastavitve in upravljanje</span><span style="margin-left:auto;color:#94a3b8">›</span></button>
-    <div class="foot">Demo prototip · brez resničnih podatkov podjetja</div>
-  </section>
+<div class="notice">DEMONSTRACIJSKA RAZLIČICA · Podatki se shranjujejo samo v tem brskalniku. Uporabljaj izmišljene podatke.</div>
+<section id="home">
+<div class="grid">
+<button class="tile" onclick="show('storage')"><span class="ico">🛢️</span><b>Začasno skladiščenje</b><span>Odpadki, pregledi in odvozi</span></button>
+<button class="tile" onclick="show('eko')"><span class="ico">🗑️</span><b>EKO CONA</b><span>Hitri tedenski pregled</span></button>
+<button class="tile" onclick="show('history')"><span class="ico">📋</span><b>Zgodovina</b><span>Pregledi in odvozi</span></button>
+<button class="tile" onclick="show('stats')"><span class="ico">📊</span><b>Statistika</b><span>Osnovni pregled</span></button>
+<button class="tile" onclick="show('backup')"><span class="ico">💾</span><b>Podatki</b><span>Izvoz in uvoz JSON</span></button>
+<button class="tile" onclick="show('settings')"><span class="ico">⚙️</span><b>Nastavitve</b><span>Izvajalec pregleda</span></button>
+</div>
+<div class="card"><h3>Opravila</h3><div id="dueSummary" class="muted">Ko dodaš odpadke, se bodo tukaj prikazali pregledi, ki se bližajo.</div></div>
+</section>
 
-  <section class="view" id="storage">
-    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 1</span>
-    <h2>Začasno skladiščenje</h2>
-    <p>Predvideno: dodajanje odpadkov na računalniku, izdelava QR-kod, mesečni pregledi na telefonu in beleženje odvozov.</p>
-    <p><strong>Naslednji razvojni korak:</strong> prikaz testnega seznama odpadkov in priprava QR-kod.</p>
-  </section>
-  <section class="view" id="eco">
-    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 2</span>
-    <h2>EKO CONA</h2>
-    <p>Predvideno: tedenski pregled vseh zabojnikov na enem mestu. Pri vsakem izbereš »Pravilno« ali »Nepravilno«. Ob nepravilnosti se odpre komentar.</p>
-    <p><strong>Vrstni red:</strong> papir, komunalni, mešani, bio, mastne krpe.</p>
-  </section>
-  <section class="view" id="history">
-    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 3</span>
-    <h2>Zgodovina</h2><p>Predviden pregled vseh opravljenih mesečnih in tedenskih pregledov ter evidentiranih odvozov.</p>
-  </section>
-  <section class="view" id="stats">
-    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 4</span>
-    <h2>Statistika</h2><p>Predviden pregled števila pregledov, nepravilnosti in ponavljajočih se težav.</p>
-  </section>
-  <section class="view" id="settings">
-    <button class="back">← Nazaj na začetek</button><span class="tag">UPRAVLJANJE</span>
-    <h2>Nastavitve in upravljanje</h2><p>Predvideno: uporabniki (SRO, odgovorna oseba za okolje in namestniki), nastavitve in urejanje šifranta odpadkov.</p>
-  </section>
+<section id="storage" class="hidden">
+<div class="bar"><button class="back" onclick="show('home')">‹ Nazaj</button><h2>Začasno skladiščenje</h2></div>
+<div class="actions"><button onclick="newWaste()">＋ Dodaj odpadek</button><button class="secondary" onclick="show('scan')">▦ Poišči QR / ID</button></div>
+<div id="wasteList"></div>
+</section>
+
+<section id="wasteForm" class="hidden">
+<div class="bar"><button class="back" onclick="show('storage')">‹ Nazaj</button><h2 id="formTitle">Nov odpadek</h2></div>
+<form id="wf" class="card">
+<input type="hidden" id="wId">
+<label>Naziv odpadka *</label><input id="wName" required placeholder="Vpiši naziv">
+<label>Šifra odpadka</label><input id="wCode" placeholder="npr. 15 01 10*">
+<div class="row"><div><label>Vrsta embalaže</label><select id="wContainer"><option value="">Izberi</option><option>Sod</option><option>Posoda</option><option>Zabojnik</option><option>Vreča</option><option>Drugo</option></select></div><div><label>Prostornina</label><input id="wCapacity" placeholder="npr. 200 L"></div></div>
+<div class="row"><div><label>Območje</label><input id="wArea" placeholder="npr. hala"></div><div><label>Natančno mesto</label><input id="wPlace" placeholder="npr. pri stroju"></div></div>
+<label>Opombe</label><textarea id="wNotes" placeholder="Po želji"></textarea>
+<div class="actions"><button type="submit">Shrani odpadek</button><button type="button" class="secondary" onclick="show('storage')">Prekliči</button></div>
+</form></section>
+
+<section id="wasteDetail" class="hidden">
+<div class="bar"><button class="back" onclick="show('storage')">‹ Nazaj</button><h2>Podrobnosti</h2></div><div id="detailBody"></div>
+</section>
+
+<section id="inspection" class="hidden">
+<div class="bar"><button class="back" onclick="show('wasteDetail')">‹ Nazaj</button><h2>Pregled odpadka</h2></div>
+<form id="if" class="card"><input type="hidden" id="iId"><div id="inspectName"></div>
+<label>Ugotovljena zapolnjenost *</label><select id="iLevel" required><option value="">Izberi stanje</option><option>0–1/4</option><option>1/4–1/2</option><option>1/2–2/3</option><option>2/3–3/4</option><option>3/4–1</option><option>POLNO</option></select>
+<label>Opomba</label><textarea id="iNote" placeholder="Po želji"></textarea>
+<div class="actions"><button type="submit">Shrani pregled</button></div></form>
+</section>
+
+<section id="pickup" class="hidden">
+<div class="bar"><button class="back" onclick="show('wasteDetail')">‹ Nazaj</button><h2>Evidentiraj odvoz</h2></div>
+<form id="pf" class="card"><input type="hidden" id="pId"><div id="pickupName"></div><label>Datum odvoza *</label><input id="pDate" type="date" required><label>Številka dokumenta / opomba</label><input id="pDoc" placeholder="Po želji"><div class="actions"><button>Shrani odvoz</button></div></form>
+</section>
+
+<section id="scan" class="hidden">
+<div class="bar"><button class="back" onclick="show('storage')">‹ Nazaj</button><h2>Iskanje zapisa</h2></div>
+<div class="card"><p class="muted">Vpiši ID, ki je na nalepki QR. Kamera za skeniranje bo dodana v naslednji korak; ta različica omogoča takojšnje iskanje po ID.</p><label>ID zapisa</label><input id="scanCode" placeholder="npr. D-123456"><div class="actions"><button onclick="lookupId()">Poišči</button></div></div>
+</section>
+
+<section id="eko" class="hidden">
+<div class="bar"><button class="back" onclick="show('home')">‹ Nazaj</button><h2>EKO CONA</h2></div>
+<div class="card"><p class="muted">Tedenski pregled. Pri vsaki posodi izberi pravilno ali nepravilno. Če je nepravilno, dodaj opombo.</p><div id="ekoProgress" class="muted"></div><div id="ekoItems"></div><div class="actions"><button id="saveEkoBtn" onclick="saveEkoCheck()" disabled>Shrani tedenski pregled</button></div></div>
+</section>
+
+<section id="history" class="hidden">
+<div class="bar"><button class="back" onclick="show('home')">‹ Nazaj</button><h2>Zgodovina</h2></div><div id="historyList"></div>
+</section>
+<section id="stats" class="hidden">
+<div class="bar"><button class="back" onclick="show('home')">‹ Nazaj</button><h2>Statistika</h2></div><div id="statsBody" class="card"></div>
+</section>
+<section id="backup" class="hidden">
+<div class="bar"><button class="back" onclick="show('home')">‹ Nazaj</button><h2>Podatki</h2></div>
+<div class="card"><h3>Varnostna kopija</h3><p class="muted">Izvozi podatke v datoteko JSON ali uvozi prej shranjeno kopijo.</p><div class="actions"><button onclick="exportData()">Izvozi JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Uvozi JSON</button></div><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div>
+</section>
+<section id="settings" class="hidden">
+<div class="bar"><button class="back" onclick="show('home')">‹ Nazaj</button><h2>Nastavitve</h2></div>
+<div class="card"><label>Izvajalec pregledov</label><input id="worker" placeholder="npr. Demo uporabnik"><div class="actions"><button onclick="saveWorker()">Shrani</button></div><p class="muted">To je samo oznaka izvajalca za demonstracijo, ne prava prijava uporabnika.</p></div>
+<div class="card"><label>E-pošta za obvestilo ob polnem odpadku</label><input id="emailTo" type="email" placeholder="demo@example.com"><div class="actions"><button class="secondary" onclick="saveEmail()">Shrani e-pošto</button></div><p class="muted">Ob POLNO se pripravi osnutek e-pošte. Samodejno pošiljanje v tej različici ni vključeno.</p></div>
+</section>
+<div class="footer">DEMO · Lokalno shranjevanje v napravi</div>
 </main>
+<nav><button onclick="show('home')"><span>⌂</span>Domov</button><button onclick="show('storage')"><span>🛢️</span>Skladiščenje</button><button onclick="show('eko')"><span>🗑️</span>EKO CONA</button><button onclick="show('history')"><span>☷</span>Zgodovina</button></nav>
 <script>
-  const home=document.getElementById('home');
-  const views=[...document.querySelectorAll('.view')];
-  function show(id){home.style.display=id?'none':'block';views.forEach(v=>v.style.display=v.id===id?'block':'none');window.scrollTo(0,0)}
-  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
-  document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(null)));
-  if('serviceWorker' in navigator && location.protocol!=='file:'){
-    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-  }
-</script>
-</body>
-</html>
+const KEY='demoWastePhoneV1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"wastes":[],"history":[],"worker":"","email":""}');
+let currentWaste=null;
+const ekoBins=[['Papir','🟥'],['Komunalni','🟨'],['Mešani','🟩'],['Bio','🟫'],['Mastne krpe','🟥⬜']];
+let ekoState={};
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));refreshHome()}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='storage')renderWaste();if(id==='history')renderHistory();if(id==='stats')renderStats();if(id==='settings'){worker.value=db.worker||'';emailTo.value=db.email||''}if(id==='eko')renderEko();if(id==='home')refreshHome();window.scrollTo(0,0)}
+function uid(){return 'D-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function today(){return new Date().toISOString().slice(0,10)}
+function datePlusMonth(d){let x=new Date(d+'T12:00:00');x.setMonth(x.getMonth()+1);return x.toISOString().slice(0,10)}
+function newWaste(){wf.reset();wId.value='';formTitle.textContent='Nov odpadek';show('wasteForm')}
+function editWaste(id){let w=db.wastes.find(x=>x.id===id);if(!w)return;wId.value=w.id;wName.value=w.name;wCode.value=w.code||'';wContainer.value=w.container||'';wCapacity.value=w.capacity||'';wArea.value=w.area||'';wPlace.value=w.place||'';wNotes.value=w.notes||'';formTitle.textContent='Uredi odpadek';show('wasteForm')}
+wf.addEventListener('submit',e=>{e.preventDefault();let id=wId.value;let old=db.wastes.find(x=>x.id===id);let obj={id:id||uid(),name:wName.value.trim(),code:wCode.value.trim(),container:wContainer.value,capacity:wCapacity.value.trim(),area:wArea.value.trim(),place:wPlace.value.trim(),notes:wNotes.value.trim(),active:old?old.active:true,lastCheck:old?.lastCheck||'',level:old?.level||'',nextCheck:old?.nextCheck||'',created:old?.created||today()};if(old)Object.assign(old,obj);else db.wastes.push(obj);persist();show('storage')});
+function renderWaste(){let list=document.getElementById('wasteList'),arr=db.wastes.filter(w=>w.active);list.innerHTML=arr.length?'':'<div class="empty">Še ni dodanih odpadkov.<br>Začni z gumbom »Dodaj odpadek«.</div>';arr.forEach(w=>{let due=w.nextCheck&&w.nextCheck<=today();list.insertAdjacentHTML('beforeend',`<div class="item"><div class="itemhead"><div><b>${esc(w.name)}</b><div class="muted">${esc(w.code||'Brez šifre')} · ${esc(w.capacity||'Prostornina ni vpisana')}</div></div><span class="pill ${due?'red':'green'}">${due?'Pregled potreben':'Aktiven'}</span></div><div class="muted">Stanje: ${esc(w.level||'Še ni pregleda')} · Naslednji pregled: ${w.nextCheck||'—'}</div><div class="actions"><button onclick="detail('${w.id}')">Odpri</button><button class="secondary" onclick="editWaste('${w.id}')">Uredi</button></div></div>`)});let inactive=db.wastes.filter(w=>!w.active);if(inactive.length)list.insertAdjacentHTML('beforeend',`<div class="card"><h3>Arhivirani (${inactive.length})</h3>${inactive.map(w=>`<div class="item"><b>${esc(w.name)}</b><button class="secondary" onclick="restoreWaste('${w.id}')">Obnovi</button></div>`).join('')}</div>`)}
+function detail(id){currentWaste=db.wastes.find(w=>w.id===id);if(!currentWaste)return;let w=currentWaste;detailBody.innerHTML=`<div class="card"><h3>${esc(w.name)}</h3><p class="muted">${esc(w.code||'Brez šifre')} · ${esc(w.container||'')} ${esc(w.capacity||'')}</p><p>Območje: ${esc(w.area||'—')}<br>Mesto: ${esc(w.place||'—')}</p><p>Trenutno stanje: <b>${esc(w.level||'Ni podatka')}</b><br>Zadnji pregled: ${w.lastCheck||'—'}<br>Naslednji pregled: ${w.nextCheck||'—'}</p><div class="qrbox"><div class="qr"><b>${w.id}</b><br><small>DEMO ID / QR nalepka</small></div><div class="muted">ID zapisa za iskanje:<br><b>${w.id}</b></div></div><div class="actions"><button onclick="startInspection('${w.id}')">＋ Vpiši pregled</button><button class="secondary" onclick="editWaste('${w.id}')">Uredi</button></div><div class="actions"><button class="good" onclick="startPickup('${w.id}')">Evidentiraj odvoz</button><button class="secondary" onclick="emailRequest('${w.id}')">Obvestilo</button></div><div class="actions"><button class="danger" onclick="archiveWaste('${w.id}')">Arhiviraj odpadek</button></div></div>`;show('wasteDetail')}
+function startInspection(id){currentWaste=db.wastes.find(w=>w.id===id);iId.value=id;inspectName.innerHTML='<b>'+esc(currentWaste.name)+'</b><div class="muted">'+esc(currentWaste.id)+'</div>';iLevel.value='';iNote.value='';show('inspection')}
+ifm=document.getElementById('if');ifm.addEventListener('submit',e=>{e.preventDefault();let w=db.wastes.find(x=>x.id===iId.value);if(!w)return;let d=today();w.level=iLevel.value;w.lastCheck=d;w.nextCheck=datePlusMonth(d);db.history.unshift({type:'pregled',date:d,worker:db.worker||'Ni navedeno',wasteId:w.id,name:w.name,detail:iLevel.value,note:iNote.value});persist();if(w.level==='POLNO')setTimeout(()=>emailRequest(w.id),100);detail(w.id)});
+function startPickup(id){let w=db.wastes.find(x=>x.id===id);pId.value=id;pickupName.innerHTML='<b>'+esc(w.name)+'</b>';pDate.value=today();pDoc.value='';show('pickup')}
+pf.addEventListener('submit',e=>{e.preventDefault();let w=db.wastes.find(x=>x.id===pId.value);let d=pDate.value;db.history.unshift({type:'odvoz',date:d,worker:db.worker||'Ni navedeno',wasteId:w.id,name:w.name,detail:pDoc.value||'Odvoz evidentiran'});w.level='';w.nextCheck=datePlusMonth(d);persist();detail(w.id)});
+function emailRequest(id){let w=db.wastes.find(x=>x.id===id);let to=db.email||'';let subject=encodeURIComponent('Zahteva za odvoz – '+w.name);let body=encodeURIComponent('Prosimo za organizacijo odvoza.\nOdpadek: '+w.name+'\nŠifra: '+(w.code||'')+'\nID: '+w.id+'\nStanje: '+(w.level||'POLNO'));if(!to){alert('V nastavitvah najprej vpiši demo e-poštni naslov.');return}location.href='mailto:'+to+'?subject='+subject+'&body='+body}
+function archiveWaste(id){let w=db.wastes.find(x=>x.id===id);if(confirm('Arhiviram ta zapis? Zgodovina ostane shranjena.')){w.active=false;persist();show('storage')}}
+function restoreWaste(id){let w=db.wastes.find(x=>x.id===id);w.active=true;persist();renderWaste()}
+function lookupId(){let id=scanCode.value.trim().toUpperCase();let w=db.wastes.find(x=>x.id.toUpperCase()===id);if(w)detail(w.id);else alert('Zapisa s tem ID ne najdem.')}
+function renderEko(){ekoState={};ekoProgress.textContent='Pregled še ni zaključen.';ekoItems.innerHTML=ekoBins.map((b,i)=>`<div class="checkrow"><div><strong>${b[1]} ${b[0]}</strong><small id="ekoStatus${i}">Ni pregledano</small></div><div style="display:flex;gap:5px"><button class="good" onclick="setEko(${i},true)">Pravilno</button><button class="danger" onclick="setEko(${i},false)">Nepravilno</button></div></div><div id="ekoNoteWrap${i}" class="hidden"><label>Opomba – obvezna</label><textarea id="ekoNote${i}" placeholder="Kaj je bilo narobe?"></textarea></div>`).join('');saveEkoBtn.disabled=true}
+function setEko(i,ok){ekoState[i]={ok,note:''};document.getElementById('ekoStatus'+i).textContent=ok?'Pravilno':'Nepravilno – dodaj opombo';document.getElementById('ekoNoteWrap'+i).classList.toggle('hidden',ok);if(!ok)document.getElementById('ekoNote'+i).focus();validateEko()}
+function validateEko(){let complete=Object.keys(ekoState).length===5;let notes=Object.entries(ekoState).every(([i,v])=>v.ok||document.getElementById('ekoNote'+i).value.trim());saveEkoBtn.disabled=!(complete&&notes);ekoProgress.textContent=complete?(notes?'Vseh 5 posod pregledanih.':'Dodaj opombo pri nepravilnostih.'):`Pregledano ${Object.keys(ekoState).length} od 5 posod.`}
+document.addEventListener('input',e=>{if(e.target.id.startsWith('ekoNote')){let i=Number(e.target.id.replace('ekoNote',''));if(ekoState[i])ekoState[i].note=e.target.value;validateEko()}});
+function saveEkoCheck(){if(saveEkoBtn.disabled)return;let checks=ekoBins.map((b,i)=>({bin:b[0],ok:ekoState[i].ok,note:document.getElementById('ekoNote'+i)?.value||''}));db.history.unshift({type:'eko',date:today(),worker:db.worker||'Ni navedeno',detail:'Tedenski pregled EKO CONE',checks});persist();alert('Tedenski pregled je shranjen.');show('history')}
+function renderHistory(){historyList.innerHTML=db.history.length?'':'<div class="empty">Zgodovina je še prazna.</div>';db.history.forEach(h=>{let desc=h.type==='eko'?h.checks.map(c=>c.bin+': '+(c.ok?'Pravilno':'Nepravilno')).join(' · '):esc(h.detail);historyList.insertAdjacentHTML('beforeend',`<div class="item"><div class="itemhead"><b>${h.type==='eko'?'EKO CONA':h.type==='odvoz'?'Odvoz':'Pregled'} – ${esc(h.name||'')}</b><span class="pill">${h.date}</span></div><div class="muted">Izvajalec: ${esc(h.worker||'—')}</div><div>${desc}</div>${h.note?'<div class="muted">Opomba: '+esc(h.note)+'</div>':''}${h.checks?h.checks.filter(c=>!c.ok&&c.note).map(c=>'<div class="muted">'+esc(c.bin)+': '+esc(c.note)+'</div>').join(''):''}</div>` )})}
+function renderStats(){let inspections=db.history.filter(h=>h.type==='pregled').length,pickups=db.history.filter(h=>h.type==='odvoz').length,eko=db.history.filter(h=>h.type==='eko').length,errors=db.history.filter(h=>h.type==='eko').flatMap(h=>h.checks||[]).filter(c=>!c.ok).length;statsBody.innerHTML=`<div class="stat"><div><strong>${db.wastes.filter(w=>w.active).length}</strong><span class="muted">Aktivni zapisi</span></div><div><strong>${inspections}</strong><span class="muted">Pregledi</span></div><div><strong>${pickups}</strong><span class="muted">Odvozi</span></div><div><strong>${eko}</strong><span class="muted">Pregledi EKO CONE</span></div><div><strong>${errors}</strong><span class="muted">Nepravilnosti EKO CONE</span></div><div><strong>${db.history.length}</strong><span class="muted">Vsi dogodki</span></div></div>`}
+function refreshHome(){let due=db.wastes.filter(w=>w.active&&w.nextCheck&&w.nextCheck<=today());dueSummary.innerHTML=due.length?`<b>${due.length} pregledov je na vrsti.</b><br>${due.map(w=>esc(w.name)).join(', ')}`:'Trenutno ni zapadlih pregledov. Dodaj odpadke, da začneš.'}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='demo-evidenca-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.wastes)||!Array.isArray(x.history))throw 0;if(confirm('Uvoz bo zamenjal trenutne podatke. Nadaljujem?')){db=x;persist();alert('Podatki so uvoženi.')}}catch(e){alert('Datoteka ni veljavna varnostna kopija te DEMO aplikacije.')}};r.readAsText(f);ev.target.value=''}
+function saveWorker(){db.worker=worker.value.trim();persist();alert('Izvajalec shranjen.')}
+function saveEmail(){db.email=emailTo.value.trim();persist();alert('E-pošta shranjena.')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refreshHome();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
