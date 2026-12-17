@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Demonstracijski prototip evidence odpadkov">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Evidenca odpadkov</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f4f6fa}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh}
+    header{background:#172554;color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+    .top{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
+    h1{font-size:25px;margin:0 0 5px;letter-spacing:.3px}
+    .sub{font-size:13px;color:#dbeafe}
+    .user{border:1px solid #64748b;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:21px}
+    main{max-width:760px;margin:22px auto;padding:0 16px 30px}
+    .intro{font-size:14px;color:#64748b;margin:0 0 16px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .tile{background:white;border:1px solid #e3e8f0;border-radius:19px;padding:19px 13px 17px;min-height:158px;text-align:left;box-shadow:0 3px 12px #1725540a;cursor:pointer;color:inherit}
+    .tile:active{transform:scale(.985)}
+    .symbol{width:53px;height:53px;border-radius:16px;display:grid;place-items:center;margin-bottom:13px}
+    .symbol svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .tile strong{display:block;font-size:16px;margin-bottom:5px}
+    .tile small{font-size:12px;line-height:1.35;color:#64748b}
+    .amber{background:#fff4d8;color:#a16207}.green{background:#dcfce7;color:#15803d}
+    .blue{background:#dbeafe;color:#1d4ed8}.purple{background:#f3e8ff;color:#7e22ce}
+    .settings{margin-top:14px;background:white;border:1px solid #e3e8f0;border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
+    .settings .gear{font-size:23px}
+    .foot{text-align:center;color:#94a3b8;font-size:11px;margin:22px 0 0}
+    .view{display:none;background:white;border:1px solid #e3e8f0;border-radius:18px;padding:20px}
+    .view h2{margin:0 0 8px;font-size:21px}
+    .view p{color:#64748b;font-size:14px;line-height:1.5}
+    .back{border:0;background:#e8eef8;color:#172554;border-radius:10px;padding:11px 15px;font-weight:600;cursor:pointer;margin-bottom:16px}
+    .tag{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:700}
+    @media(min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:175px;padding:22px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>EVIDENCA ODPADKOV</h1><div class="sub">VLEK · Demonstracijska različica</div></div>
+    <div class="user" aria-label="Uporabnik">👤</div>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <p class="intro">Izberi opravilo. Prototip uporablja samo izmišljene demonstracijske podatke.</p>
+    <div class="grid">
+      <button class="tile" data-view="storage">
+        <span class="symbol amber"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M3 8h18M8 21v-7h8v7M7 11h.01M12 11h.01M17 11h.01"/></svg></span>
+        <strong>Začasno skladiščenje</strong><small>QR-kode, mesečni pregledi in odvozi</small>
+      </button>
+      <button class="tile" data-view="eco">
+        <span class="symbol green"><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-7 6-7 11a7 7 0 0 0 14 0c0-2-1-4-3-6"/><path d="M8 15c2 0 4 1 4 4M12 13c0-3 2-5 5-6"/></svg></span>
+        <strong>EKO CONA</strong><small>Tedenski pregled pravilnega sortiranja</small>
+      </button>
+      <button class="tile" data-view="history">
+        <span class="symbol blue"><svg viewBox="0 0 24 24"><path d="M8 4h12v17H4V4h4Z"/><path d="M8 2h8v4H8zM8 11h8M8 15h8M8 19h5"/></svg></span>
+        <strong>Zgodovina</strong><small>Opravljeni pregledi in evidentirani odvozi</small>
+      </button>
+      <button class="tile" data-view="stats">
+        <span class="symbol purple"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <strong>Statistika</strong><small>Pregled rezultatov in trendov</small>
+      </button>
+    </div>
+    <button class="settings" data-view="settings"><span class="gear">⚙️</span><span>Nastavitve in upravljanje</span><span style="margin-left:auto;color:#94a3b8">›</span></button>
+    <div class="foot">Demo prototip · brez resničnih podatkov podjetja</div>
+  </section>
+
+  <section class="view" id="storage">
+    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 1</span>
+    <h2>Začasno skladiščenje</h2>
+    <p>Predvideno: dodajanje odpadkov na računalniku, izdelava QR-kod, mesečni pregledi na telefonu in beleženje odvozov.</p>
+    <p><strong>Naslednji razvojni korak:</strong> prikaz testnega seznama odpadkov in priprava QR-kod.</p>
+  </section>
+  <section class="view" id="eco">
+    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 2</span>
+    <h2>EKO CONA</h2>
+    <p>Predvideno: tedenski pregled vseh zabojnikov na enem mestu. Pri vsakem izbereš »Pravilno« ali »Nepravilno«. Ob nepravilnosti se odpre komentar.</p>
+    <p><strong>Vrstni red:</strong> papir, komunalni, mešani, bio, mastne krpe.</p>
+  </section>
+  <section class="view" id="history">
+    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 3</span>
+    <h2>Zgodovina</h2><p>Predviden pregled vseh opravljenih mesečnih in tedenskih pregledov ter evidentiranih odvozov.</p>
+  </section>
+  <section class="view" id="stats">
+    <button class="back">← Nazaj na začetek</button><span class="tag">MODUL 4</span>
+    <h2>Statistika</h2><p>Predviden pregled števila pregledov, nepravilnosti in ponavljajočih se težav.</p>
+  </section>
+  <section class="view" id="settings">
+    <button class="back">← Nazaj na začetek</button><span class="tag">UPRAVLJANJE</span>
+    <h2>Nastavitve in upravljanje</h2><p>Predvideno: uporabniki (SRO, odgovorna oseba za okolje in namestniki), nastavitve in urejanje šifranta odpadkov.</p>
+  </section>
+</main>
+<script>
+  const home=document.getElementById('home');
+  const views=[...document.querySelectorAll('.view')];
+  function show(id){home.style.display=id?'none':'block';views.forEach(v=>v.style.display=v.id===id?'block':'none');window.scrollTo(0,0)}
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+  document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(null)));
+  if('serviceWorker' in navigator && location.protocol!=='file:'){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>
