@@ -1,4 +1,4 @@
-# Evidenca odpadkov VLEK – demonstracijski prototip
+# Evidenca odpadkov  – demonstracijski prototip
 
 To je začetni, mobilno prilagojen prikaz prihodnje aplikacije. Vsebine in podatki so izmišljeni.
 
