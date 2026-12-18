@@ -1,4 +1,0 @@
-Ime;Koda;PIN;Vloga
-Demo Admin;ADM001;1234;ADMIN
-Demo Skrbnik;SKR001;2345;SKRBNIK
-Demo Namestnik;NAM001;3456;NAMESTNIK
